@@ -1,28 +1,23 @@
 name: Verify
-
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
+      - name: Install Android packaging tools
         run: npm install
-      - name: Check JavaScript syntax
+      - name: Validate standalone HTML
         run: npm run check
-      - name: Build production app
+      - name: Build deployable HTML
         run: npm run build

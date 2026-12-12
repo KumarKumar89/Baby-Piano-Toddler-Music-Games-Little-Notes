@@ -1,152 +1,150 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#fff5d8" />
-    <meta name="description" content="Baby Piano &amp; Toddler Music Games: Little Notes. A colourful, gentle, offline-first baby piano for toddlers, with rainbow keys, animal sounds and lullabies." />
-    <meta name="application-name" content="Baby Piano &amp; Toddler Music Games: Little Notes" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Baby Piano &amp; Toddler Music Games: Little Notes" />
-    <meta property="og:description" content="A colourful, gentle, offline-first baby piano and toddler music playground." />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <title>Baby Piano &amp; Toddler Music Games: Little Notes</title>
-  </head>
-  <body>
-    <div class="app-shell">
-      <header class="topbar">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 64 64" role="presentation">
-              <path d="M39 10v32.5a9 9 0 1 1-5-8.1V18l20-5v24.5a9 9 0 1 1-5-8.1V7z" fill="currentColor"/>
-              <path d="M8 17c5-6 11-6 16 0M5 26c5-6 11-6 16 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="brand-copy">
-            <p class="brand-name">Little Notes</p>
-            <h1>Make a little music!</h1>
-          </div>
-        </div>
-        <button class="parent-trigger holdable" id="parentTrigger" type="button" aria-label="Hold for three seconds to open parent settings">
-          <span class="parent-lock" aria-hidden="true">🔒</span>
-          <span class="parent-label">Parents</span>
-          <span class="parent-hint">Hold 3 sec</span>
-        </button>
-      </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1597f4">
+<meta name="description" content="Baby Piano & Toddler Music Games: Little Notes — a colourful, offline-first piano for little hands.">
+<meta name="application-name" content="Baby Piano & Toddler Music Games: Little Notes">
+<title>Baby Piano & Toddler Music Games: Little Notes</title>
+<style>
+:root{color-scheme:light;--blue:#168ff0;--deep-blue:#0875d7;--pink:#ff4f9a;--pink-dark:#c52e75;--lime:#9be51e;--ink:#3d295a;--shadow:0 10px 0 rgba(104,31,91,.22),0 18px 32px rgba(24,54,107,.18);--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;width:100%;margin:0;overflow:hidden}body{font-family:"Trebuchet MS",system-ui,sans-serif;background:#1599f6;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#app{position:relative;isolation:isolate;display:flex;flex-direction:column;width:100%;height:100vh;height:100dvh;min-height:320px;padding:calc(8px + var(--safe-t)) max(12px,env(safe-area-inset-right)) calc(7px + var(--safe-b)) max(12px,env(safe-area-inset-left));overflow:hidden;background:radial-gradient(ellipse at 50% -18%,#64d2ff 0,#1c9cf5 48%,#0879dc 100%)}
+#app:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.18;background-image:linear-gradient(135deg,transparent 42%,rgba(255,255,255,.19) 43%,transparent 46%),radial-gradient(circle at 14% 33%,rgba(255,255,255,.38) 0 4px,transparent 5px),radial-gradient(circle at 83% 65%,rgba(255,255,255,.25) 0 5px,transparent 6px);background-size:125px 125px,95px 95px,130px 130px}
+.bg-toy{position:absolute;z-index:-1;opacity:.2;pointer-events:none;filter:drop-shadow(0 4px 0 rgba(0,65,150,.1));animation:floaty 8s ease-in-out infinite}.bg-toy.one{left:3%;top:27%;font-size:clamp(24px,4vw,52px)}.bg-toy.two{right:4%;top:42%;font-size:clamp(28px,4vw,60px);animation-delay:-3s}.bg-toy.three{left:15%;bottom:6%;font-size:clamp(24px,3vw,42px);animation-delay:-5s}.bg-toy.four{right:17%;bottom:8%;font-size:clamp(24px,3vw,44px);animation-delay:-1.5s}@keyframes floaty{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(6deg)}}
+.topbar{width:min(1320px,100%);height:clamp(66px,13vh,105px);min-height:58px;flex:0 0 auto;margin:0 auto 8px;display:grid;grid-template-columns:minmax(90px,1fr) auto minmax(90px,1fr);align-items:center;gap:10px;position:relative;z-index:5}
+.back-btn{justify-self:start;width:clamp(42px,6.5vw,62px);height:clamp(42px,6.5vw,62px);border-radius:17px;color:white;font-size:clamp(25px,3vw,38px);font-weight:1000;background:linear-gradient(155deg,#91d4ff,#438de9);border:3px solid rgba(255,255,255,.8);box-shadow:0 5px 0 rgba(13,78,161,.42),inset 0 2px 2px rgba(255,255,255,.65);text-shadow:0 2px 0 rgba(28,78,151,.3)}
+.brand{display:none;color:#fff;text-align:left;text-shadow:0 2px 2px rgba(0,66,138,.25)}.brand strong{display:block;font-size:clamp(13px,1.5vw,19px);letter-spacing:.02em}.brand small{font-size:10px;font-weight:800;opacity:.82}
+.instrument-strip{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1vw,14px);padding:0 8px;max-width:min(75vw,820px)}
+.instrument-btn{position:relative;width:clamp(54px,7.5vw,92px);height:clamp(54px,7.5vw,92px);flex:0 1 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#65e9ed,#078bb3);border:4px solid #d7ffff;box-shadow:0 5px 0 rgba(2,83,133,.48),inset 0 3px 4px rgba(255,255,255,.8),0 0 0 2px rgba(3,92,135,.22);transition:transform .15s,filter .15s;touch-action:manipulation}
+.instrument-btn .emoji{font-size:clamp(25px,4vw,48px);filter:drop-shadow(0 3px 1px rgba(0,0,0,.22));transform:rotate(-7deg)}.instrument-btn.is-active{background:linear-gradient(150deg,#ffe878,#ffbd32);border-color:#fff7c3;transform:translateY(-3px) scale(1.04);box-shadow:0 7px 0 rgba(162,98,8,.5),inset 0 3px 4px rgba(255,255,255,.8),0 0 0 3px rgba(255,255,255,.45)}.instrument-btn:active{transform:translateY(2px) scale(.97)}.instrument-btn .mini-label{position:absolute;bottom:-17px;font-size:9px;font-weight:1000;letter-spacing:.05em;color:white;text-shadow:0 1px 3px rgba(0,59,129,.7);white-space:nowrap}
+.top-actions{justify-self:end;display:flex;gap:7px;align-items:center}.top-chip{min-width:42px;height:42px;padding:0 10px;border-radius:14px;background:linear-gradient(160deg,#a7daff,#4d9bea);border:2px solid rgba(255,255,255,.75);color:#fff;font-size:20px;font-weight:900;box-shadow:0 4px 0 rgba(12,71,145,.4)}.top-chip:active{transform:translateY(2px)}
+.console{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:min(1320px,100%);margin:clamp(12px,2.5vh,26px) auto 0;padding:clamp(9px,1.4vw,17px);border-radius:clamp(27px,4vw,49px);background:linear-gradient(180deg,#ff83bb 0%,#ff58a4 44%,#f34491 100%);border:clamp(5px,.8vw,10px) solid #a91d68;box-shadow:0 12px 0 #8e235d,0 22px 40px rgba(0,37,100,.3),inset 0 5px 0 rgba(255,255,255,.5);overflow:visible}
+.console:before{content:"";position:absolute;z-index:-1;left:10%;right:10%;top:-clamp(20px,3.2vw,40px);height:clamp(40px,6vw,76px);border-radius:34px 34px 0 0;background:linear-gradient(180deg,#a7f12e,#72c90e);border:5px solid #347d0b;border-bottom:0;box-shadow:inset 0 5px 0 rgba(255,255,255,.34)}
+.speaker{position:absolute;top:-2px;width:clamp(54px,9vw,120px);height:clamp(25px,4vw,44px);display:flex;justify-content:center;align-items:center;gap:clamp(7px,1vw,13px);z-index:1}.speaker.left{left:5%}.speaker.right{right:5%}.speaker i{width:clamp(7px,.9vw,12px);height:clamp(26px,3.4vw,40px);border-radius:20px;background:#4b8e0b;transform:rotate(13deg);box-shadow:inset 1px 1px rgba(255,255,255,.25)}.speaker i:nth-child(2){transform:rotate(8deg)}.speaker i:nth-child(3){transform:rotate(2deg)}
+.fascia{position:relative;z-index:2;flex:0 0 auto;min-height:clamp(66px,12vh,104px);margin:-3px clamp(5px,1.5vw,20px) clamp(5px,1vh,12px);padding:clamp(7px,1.4vh,13px) clamp(8px,2vw,24px);border-radius:28px 28px 18px 18px;background:linear-gradient(180deg,#ff91c8,#f856aa 72%,#e33f91);border:3px solid rgba(172,35,111,.42);box-shadow:inset 0 4px 0 rgba(255,255,255,.45),0 5px 0 rgba(125,23,87,.2)}
+.control-row{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:clamp(7px,1.5vw,19px);height:100%}.round-control{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:clamp(48px,6.3vw,80px);height:clamp(48px,9vh,78px);padding:3px 7px 4px;border-radius:50%;background:linear-gradient(150deg,#68eff2,#10a7c1);border:3px solid #dfffff;box-shadow:0 4px 0 rgba(0,92,131,.35),inset 0 2px 3px rgba(255,255,255,.9);color:#254c79;transition:transform .13s,filter .13s;touch-action:manipulation}.round-control .ico{font-size:clamp(19px,2.6vw,30px);line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}.round-control .txt{font-size:clamp(7px,.75vw,10px);font-weight:1000;line-height:1;white-space:nowrap}.round-control.is-on{background:linear-gradient(150deg,#ffef7d,#ffbf30);border-color:#fff9ce;box-shadow:0 4px 0 rgba(151,91,5,.38),inset 0 2px 3px rgba(255,255,255,.9)}.round-control:active{transform:translateY(3px) scale(.96)}.round-control:disabled{opacity:.48;filter:grayscale(.55);cursor:not-allowed;transform:none;box-shadow:0 2px 0 rgba(0,92,131,.18)}.round-control.recording{background:linear-gradient(150deg,#ff969a,#ff4a55);color:white;border-color:#fff}.round-control.recording .ico{animation:recordPulse .85s infinite}@keyframes recordPulse{50%{transform:scale(.82);opacity:.7}}.round-control.playing{background:linear-gradient(150deg,#9df4bd,#31c97c);border-color:#eafff0;color:#236443}
+.keys-frame{position:relative;display:flex;flex:1 1 auto;min-height:0;padding:clamp(6px,.9vw,11px);border-radius:clamp(20px,3vw,34px);background:linear-gradient(180deg,#8e2b70,#5a1750);border:clamp(3px,.5vw,6px) solid #a62169;box-shadow:inset 0 4px 0 rgba(255,255,255,.26),0 7px 0 rgba(112,23,78,.33);overflow:hidden}
+.keys{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(2px,.35vw,5px);width:100%;height:100%;min-height:0;touch-action:none}
+.key{--key:#ff3159;--shade:#b70c42;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-width:0;min-height:0;padding:clamp(12px,2vh,24px) 3px clamp(9px,1.8vh,20px);border-radius:0 0 clamp(17px,2vw,27px) clamp(17px,2vw,27px);border:3px solid rgba(91,32,90,.36);border-top:0;background:linear-gradient(105deg,rgba(255,255,255,.18),transparent 27%,rgba(0,0,0,.05) 100%),var(--key);box-shadow:0 8px 0 var(--shade),inset 2px 0 2px rgba(255,255,255,.22),inset -3px 0 2px rgba(0,0,0,.08);color:rgba(85,37,82,.8);transition:transform .11s cubic-bezier(.2,.8,.2,1),box-shadow .11s,filter .12s;touch-action:none;user-select:none;-webkit-user-select:none}
+.key:before{content:"";position:absolute;top:0;left:10%;right:10%;height:30%;border-radius:0 0 50% 50%;background:linear-gradient(180deg,rgba(255,255,255,.17),transparent);pointer-events:none}.key:after{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.11);border-top:0;border-radius:0 0 15px 15px;pointer-events:none}.key .animal{z-index:1;min-height:clamp(23px,5vh,50px);display:grid;place-items:center;font-size:clamp(16px,2.9vw,38px);opacity:0;transform:translateY(5px) scale(.85);transition:opacity .12s,transform .12s;filter:drop-shadow(0 2px 1px rgba(0,0,0,.16))}.key .letter{z-index:1;display:grid;place-items:center;width:clamp(38px,6.5vw,82px);height:clamp(38px,6.5vw,82px);border-radius:50%;background:rgba(255,255,255,.43);color:rgba(105,40,83,.82);font-size:clamp(25px,4.4vw,54px);font-weight:1000;text-shadow:0 1px rgba(255,255,255,.2);transition:transform .12s,background .12s}.key .key-name{z-index:1;position:absolute;left:0;right:0;bottom:clamp(7px,1.3vh,15px);font-size:clamp(8px,.8vw,11px);font-weight:1000;letter-spacing:.04em;opacity:.0}.key.pressed{transform:translateY(8px) scale(.985);filter:brightness(1.12) saturate(1.08);box-shadow:0 1px 0 var(--shade),inset 0 2px 6px rgba(0,0,0,.13)}.key.pressed .letter{transform:scale(1.14);background:rgba(255,255,255,.7)}.key.learn-target{animation:learnGlow .8s ease-in-out infinite alternate;z-index:2;outline:5px solid #fff8a4;outline-offset:-7px;filter:brightness(1.1)}@keyframes learnGlow{from{box-shadow:0 8px 0 var(--shade),0 0 7px 2px #fff3a0}to{box-shadow:0 8px 0 var(--shade),0 0 23px 8px #fff3a0}}.keys.animal-mode .key .animal{opacity:1;transform:translateY(0) scale(1)}.keys.animal-mode .key .letter{width:clamp(31px,4.3vw,52px);height:clamp(31px,4.3vw,52px);font-size:clamp(16px,2.4vw,28px)}
+.toast-note{position:absolute;z-index:8;left:50%;top:48%;transform:translate(-50%,-50%) scale(.5);display:grid;place-items:center;width:clamp(88px,15vw,160px);height:clamp(88px,15vw,160px);border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff8c9,#ffbd43 68%,#f68a32);border:7px solid rgba(255,255,255,.9);box-shadow:0 10px 0 rgba(158,74,13,.23),0 0 40px rgba(255,248,159,.9);color:#773d59;font-size:clamp(43px,8vw,86px);font-weight:1000;opacity:0;pointer-events:none}.toast-note.show{animation:noteToast .65s cubic-bezier(.16,1.4,.35,1) forwards}@keyframes noteToast{0%{opacity:0;transform:translate(-50%,-42%) scale(.4) rotate(-12deg)}20%{opacity:1;transform:translate(-50%,-55%) scale(1.12) rotate(5deg)}70%{opacity:1;transform:translate(-50%,-60%) scale(1)}100%{opacity:0;transform:translate(-50%,-85%) scale(.8)}}
+.bottom-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto;min-height:clamp(43px,8vh,67px);padding:clamp(5px,1vh,10px) clamp(3px,.8vw,9px) 0}.song-list{display:flex;gap:clamp(5px,.8vw,10px);min-width:0;overflow:hidden}.song-btn{display:flex;align-items:center;gap:5px;min-height:clamp(31px,5.6vh,45px);padding:0 clamp(8px,1.25vw,15px);border-radius:999px;color:#69385f;background:linear-gradient(180deg,#fff7bf,#ffce65);border:2px solid #fff9d9;box-shadow:0 3px 0 rgba(148,73,41,.25);font-size:clamp(9px,.95vw,12px);font-weight:1000;white-space:nowrap}.song-btn .song-ico{font-size:clamp(13px,1.6vw,19px)}.song-btn:active{transform:translateY(2px)}.hint{color:#fff6fc;text-shadow:0 1px 2px rgba(112,18,75,.5);font-size:clamp(8px,.85vw,11px);font-weight:900;white-space:nowrap}.status{position:absolute;left:50%;bottom:clamp(45px,8vh,68px);transform:translateX(-50%);padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.92);color:#67446e;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:0 3px 10px rgba(63,22,73,.14);opacity:0;pointer-events:none;transition:opacity .2s}.status.visible{opacity:1}
+.particle{position:fixed;z-index:50;left:var(--x);top:var(--y);font-size:clamp(18px,2.4vw,30px);pointer-events:none;animation:confettiFall var(--dur,1.1s) ease-out forwards}@keyframes confettiFall{0%{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(.5)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.2)}}
+.modal{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:18px;background:rgba(5,35,86,.58);backdrop-filter:blur(7px)}.modal[hidden]{display:none}.modal-card{width:min(440px,94vw);max-height:90vh;overflow:auto;padding:23px;border-radius:26px;background:linear-gradient(145deg,#fff,#fff4fd);border:4px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.3);color:#49365c}.modal-card h2{margin:0 0 6px;font-size:23px}.modal-card p{color:#80748d;font-size:13px;line-height:1.45}.modal-kicker{margin:0 0 4px!important;color:#b078bb!important;font-size:10px!important;font-weight:1000;letter-spacing:.15em}.modal-row{display:flex;gap:9px;margin-top:14px}.modal input[type=number]{width:100%;height:48px;padding:8px 12px;border:2px solid #e5d7ee;border-radius:12px;font:inherit;font-size:20px;text-align:center}.btn-primary,.btn-secondary{min-height:43px;padding:0 16px;border-radius:12px;font-size:12px;font-weight:1000}.btn-primary{background:#8b74e8;color:white;box-shadow:0 4px 0 #6654b7}.btn-secondary{background:#eee8f4;color:#72647e}.settings-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f0e7f3;font-size:13px;font-weight:900}.settings-line input{accent-color:#8b74e8}.settings-close{width:100%;margin-top:17px}.gate-error{color:#cf3a66!important;margin:8px 0 0!important;font-weight:900}
+@media (min-width:1000px){.brand{display:block}.topbar{grid-template-columns:minmax(160px,1fr) auto minmax(160px,1fr)}}
+@media (max-width:640px){#app{padding-left:7px;padding-right:7px;padding-top:calc(5px + var(--safe-t));padding-bottom:calc(4px + var(--safe-b))}.topbar{height:65px;min-height:58px;grid-template-columns:38px 1fr 42px;gap:4px;margin-bottom:5px}.back-btn{width:38px;height:38px;border-radius:12px;font-size:24px}.instrument-strip{gap:4px;max-width:100%;padding:0 1px}.instrument-btn{width:clamp(43px,12vw,60px);height:clamp(43px,12vw,60px);border-width:3px}.instrument-btn .emoji{font-size:clamp(21px,6vw,30px)}.instrument-btn .mini-label{display:none}.top-actions{gap:3px}.top-chip{width:35px;min-width:35px;height:35px;padding:0;border-radius:11px;font-size:17px}.console{margin-top:12px;padding:6px;border-width:5px;border-radius:25px}.fascia{margin:0 5px 6px;min-height:59px;padding:5px;border-radius:18px 18px 13px 13px}.control-row{gap:clamp(3px,1.2vw,8px)}.round-control{min-width:0;width:clamp(43px,11.3vw,59px);height:clamp(43px,11.3vw,59px);padding:2px;border-width:2px}.round-control .ico{font-size:clamp(17px,4.8vw,24px)}.round-control .txt{font-size:7px}.keys-frame{padding:4px;border-radius:17px}.keys{gap:2px}.key{padding:10px 1px 8px;border-width:1px;border-radius:0 0 11px 11px;box-shadow:0 5px 0 var(--shade),inset 1px 0 2px rgba(255,255,255,.25)}.key.pressed{transform:translateY(5px);box-shadow:0 1px 0 var(--shade)}.key .letter{width:clamp(26px,7.8vw,39px);height:clamp(26px,7.8vw,39px);font-size:clamp(17px,5.3vw,25px)}.key .animal{font-size:clamp(14px,4.5vw,23px);min-height:22px}.keys.animal-mode .key .letter{width:clamp(23px,6vw,31px);height:clamp(23px,6vw,31px);font-size:14px}.bottom-bar{min-height:42px;padding-top:5px}.song-list{gap:4px;overflow-x:auto;scrollbar-width:none}.song-list::-webkit-scrollbar{display:none}.song-btn{gap:3px;padding:0 7px;min-height:30px;font-size:8px;border-width:1px}.song-btn .song-ico{font-size:12px}.hint{display:none}.status{bottom:43px;font-size:9px;padding:5px 9px}}
+@media (max-height:520px) and (orientation:landscape){#app{padding-top:3px;padding-bottom:3px}.topbar{height:58px;min-height:52px;margin-bottom:2px}.instrument-btn{width:50px;height:50px}.instrument-btn .emoji{font-size:27px}.brand{display:none}.console{margin-top:8px;padding:5px;border-radius:25px}.fascia{min-height:53px;margin-bottom:4px;padding:4px}.round-control{height:44px;min-width:53px}.round-control .ico{font-size:20px}.keys-frame{padding:4px}.key{padding:7px 2px 6px}.key .letter{width:40px;height:40px;font-size:26px}.key .animal{min-height:20px;font-size:21px}.bottom-bar{min-height:36px;padding-top:3px}.song-btn{min-height:28px}.status{bottom:39px}}
+@media (max-width:370px){.instrument-btn{width:41px;height:41px}.instrument-btn .emoji{font-size:20px}.round-control{width:40px;height:40px}.round-control .txt{font-size:6px}.song-btn{font-size:7px;padding:0 5px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <span class="bg-toy one" aria-hidden="true">☁️</span><span class="bg-toy two" aria-hidden="true">⭐</span><span class="bg-toy three" aria-hidden="true">🎈</span><span class="bg-toy four" aria-hidden="true">🎵</span>
+  <header class="topbar">
+    <button class="back-btn" id="homeBtn" aria-label="Reset piano" title="Reset piano">⬅</button>
+    <div class="brand"><strong>Baby Piano & Toddler Music Games</strong><small>Little Notes · Tap, play & learn!</small></div>
+    <nav class="instrument-strip" aria-label="Choose an instrument">
+      <button class="instrument-btn is-active" data-instrument="piano" aria-pressed="true" aria-label="Piano"><span class="emoji">🎹</span><span class="mini-label">PIANO</span></button>
+      <button class="instrument-btn" data-instrument="xylophone" aria-pressed="false" aria-label="Xylophone"><span class="emoji">🪇</span><span class="mini-label">XYLOPHONE</span></button>
+      <button class="instrument-btn" data-instrument="guitar" aria-pressed="false" aria-label="Guitar"><span class="emoji">🎸</span><span class="mini-label">GUITAR</span></button>
+      <button class="instrument-btn" data-instrument="drums" aria-pressed="false" aria-label="Drums"><span class="emoji">🥁</span><span class="mini-label">DRUMS</span></button>
+    </nav>
+    <div class="top-actions"><button class="top-chip" id="soundToggle" aria-label="Mute or unmute sound" title="Sound">🔊</button><button class="top-chip" id="parentBtn" aria-label="Parent settings" title="Parents">⚙️</button></div>
+  </header>
 
-      <main class="main-content">
-        <section class="mode-panel" aria-label="Play size">
-          <div class="mode-heading">
-            <div>
-              <p class="section-kicker">YOUR LITTLE PIANO</p>
-              <h2>Choose your keys</h2>
-            </div>
-            <span class="hold-tip">Hold to switch</span>
-          </div>
-          <div class="mode-switch" role="group" aria-label="Choose number of music keys">
-            <button class="mode-button holdable" type="button" data-mode="1" aria-pressed="false">
-              <span class="mode-emoji" aria-hidden="true">🌟</span>
-              <span class="mode-title">1 big key</span>
-              <span class="mode-subtitle">For tiny taps</span>
-            </button>
-            <button class="mode-button holdable" type="button" data-mode="3" aria-pressed="false">
-              <span class="mode-emoji" aria-hidden="true">🎈</span>
-              <span class="mode-title">3 keys</span>
-              <span class="mode-subtitle">Little explorer</span>
-            </button>
-            <button class="mode-button holdable is-active" type="button" data-mode="7" aria-pressed="true">
-              <span class="mode-emoji" aria-hidden="true">🌈</span>
-              <span class="mode-title">7 keys</span>
-              <span class="mode-subtitle">Rainbow piano</span>
-            </button>
-          </div>
-        </section>
+  <main class="console" aria-label="Little Notes rainbow piano">
+    <div class="speaker left" aria-hidden="true"><i></i><i></i><i></i></div><div class="speaker right" aria-hidden="true"><i></i><i></i><i></i></div>
+    <section class="fascia" aria-label="Play controls"><div class="control-row">
+      <button class="round-control is-on" id="speakToggle" aria-pressed="true" aria-label="Speak note names"><span class="ico">🎵</span><span class="txt">SAY NOTES</span></button>
+      <button class="round-control" id="animalToggle" aria-pressed="false" aria-label="Animal sound mode"><span class="ico">🐷</span><span class="txt">ANIMALS</span></button>
+      <button class="round-control" id="learnToggle" aria-pressed="false" aria-label="Learn mode"><span class="ico">🧠</span><span class="txt">LEARN</span></button>
+      <button class="round-control" id="recordBtn" aria-label="Start recording"><span class="ico">🔴</span><span class="txt">RECORD</span></button>
+      <button class="round-control" id="playBtn" aria-label="Play recording" disabled><span class="ico">▶️</span><span class="txt">PLAY</span></button>
+    </div></section>
+    <section class="keys-frame" aria-label="Eight piano keys"><div class="keys" id="keys">
+      <button class="key" data-note="0" style="--key:#ff315b;--shade:#ae1741" aria-label="C note, Cat"><span class="animal">🐱</span><span class="letter">C</span><span class="key-name">DO</span></button>
+      <button class="key" data-note="1" style="--key:#ff8a28;--shade:#bc5518" aria-label="D note, Dog"><span class="animal">🐶</span><span class="letter">D</span><span class="key-name">RE</span></button>
+      <button class="key" data-note="2" style="--key:#ffd52e;--shade:#b98a08" aria-label="E note, Cow"><span class="animal">🐮</span><span class="letter">E</span><span class="key-name">MI</span></button>
+      <button class="key" data-note="3" style="--key:#a8ed23;--shade:#5d9d0d" aria-label="F note, Lion"><span class="animal">🦁</span><span class="letter">F</span><span class="key-name">FA</span></button>
+      <button class="key" data-note="4" style="--key:#19df9b;--shade:#0b9568" aria-label="G note, Duck"><span class="animal">🦆</span><span class="letter">G</span><span class="key-name">SOL</span></button>
+      <button class="key" data-note="5" style="--key:#12d6c5;--shade:#078b88" aria-label="A note, Frog"><span class="animal">🐸</span><span class="letter">A</span><span class="key-name">LA</span></button>
+      <button class="key" data-note="6" style="--key:#269cf0;--shade:#1262ad" aria-label="B note, Sheep"><span class="animal">🐑</span><span class="letter">B</span><span class="key-name">TI</span></button>
+      <button class="key" data-note="7" style="--key:#a52bf0;--shade:#6413a4" aria-label="High C note, Pig"><span class="animal">🐷</span><span class="letter">C</span><span class="key-name">DO</span></button>
+    </div><div class="toast-note" id="noteToast" aria-hidden="true">C</div></section>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <footer class="bottom-bar"><div class="song-list" aria-label="Play a song">
+      <button class="song-btn" data-song="twinkle"><span class="song-ico">⭐</span>Twinkle Twinkle</button>
+      <button class="song-btn" data-song="birthday"><span class="song-ico">🎂</span>Happy Birthday</button>
+      <button class="song-btn" data-song="abc"><span class="song-ico">🔤</span>ABC Song</button>
+    </div><span class="hint" id="hint">Tap a key · Keyboard A–K</span></footer>
+  </main>
+</div>
 
-        <section class="play-panel" aria-label="Music keyboard">
-          <div class="play-panel-top">
-            <span class="play-prompt"><span class="sparkle" aria-hidden="true">✦</span> Tap a key and hear a note!</span>
-            <span class="sound-pill" id="soundStatus" aria-live="polite">♫ Sound ready</span>
-          </div>
-          <div class="keys-container mode-7" id="keysContainer" role="group" aria-label="Rainbow piano keys"></div>
-          <div class="play-panel-bottom" aria-hidden="true">
-            <span>🎵</span><span>Every tap makes music</span><span>✨</span>
-          </div>
-        </section>
-      </main>
+<div class="modal" id="gate" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><p class="modal-kicker">PARENTS ONLY</p><h2 id="gateTitle">A quick grown-up check 🔐</h2><p id="gateQuestion">Solve this little sum to open settings.</p><input type="number" id="gateAnswer" inputmode="numeric" placeholder="Your answer" aria-label="Answer"><p class="gate-error" id="gateError" hidden>Not quite. Try again!</p><div class="modal-row"><button class="btn-secondary" id="gateCancel">Cancel</button><button class="btn-primary" id="gateUnlock">Unlock</button></div></section></div>
+<div class="modal" id="settings" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><p class="modal-kicker">LITTLE NOTES · PARENT SPACE</p><h2 id="settingsTitle">Sound & play settings</h2><div class="settings-line"><label for="volume">Music volume</label><input type="range" id="volume" min="0" max="100" value="72"></div><div class="settings-line"><label for="speechRate">Voice speed</label><input type="range" id="speechRate" min="7" max="13" value="9"></div><p>Notes are made right on this device using Web Audio. Spoken note names use voices installed on the device; offline speech depends on the Android/browser voice pack.</p><p>Little Notes has no adverts, account, subscription, analytics or tracking.</p><button class="btn-primary settings-close" id="settingsClose">All done</button></section></div>
 
-      <footer class="footer">
-        <span class="footer-note">Made for curious little hands <span aria-hidden="true">💛</span></span>
-        <span class="keyboard-tip">Computer: A S D F G H J</span>
-        <span class="offline-note"><span class="offline-dot"></span> Plays offline</span>
-      </footer>
-    </div>
-
-    <div class="modal-backdrop" id="gateModal" hidden>
-      <section class="modal-card gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="mathPrompt">
-        <div class="modal-icon" aria-hidden="true">🔐</div>
-        <p class="modal-kicker">GROWN-UPS ONLY</p>
-        <h2 id="gateTitle">A little parent check</h2>
-        <p class="modal-copy" id="mathPrompt">Solve this to open the settings.</p>
-        <label class="answer-label" for="mathAnswer">Your answer</label>
-        <input class="math-input" id="mathAnswer" type="number" inputmode="numeric" autocomplete="off" placeholder="Type the number" />
-        <p class="math-error" id="mathError" role="alert" hidden>Not quite. Please try again.</p>
-        <div class="modal-actions">
-          <button class="button-secondary" id="cancelGate" type="button">Not now</button>
-          <button class="button-primary" id="verifyGate" type="button">Unlock settings</button>
-        </div>
-      </section>
-    </div>
-
-    <div class="modal-backdrop" id="settingsModal" hidden>
-      <section class="modal-card settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-        <div class="settings-heading">
-          <div>
-            <p class="modal-kicker">PARENT SPACE</p>
-            <h2 id="settingsTitle">Make it just right</h2>
-          </div>
-          <button class="icon-close" id="closeSettings" type="button" aria-label="Close parent settings">×</button>
-        </div>
-
-        <div class="setting-group">
-          <h3>Choose a sound</h3>
-          <div class="choice-grid" id="instrumentGroup" role="group" aria-label="Instrument">
-            <button class="choice-button is-selected" type="button" data-instrument="marimba" aria-pressed="true"><span>🪵</span> Marimba</button>
-            <button class="choice-button" type="button" data-instrument="piano" aria-pressed="false"><span>🎹</span> Soft piano</button>
-            <button class="choice-button" type="button" data-instrument="bells" aria-pressed="false"><span>🔔</span> Toy bells</button>
-            <button class="choice-button" type="button" data-instrument="animals" aria-pressed="false"><span>🐾</span> Funny sounds</button>
-          </div>
-        </div>
-
-        <div class="setting-group volume-group">
-          <div class="volume-heading">
-            <h3>Sound level</h3>
-            <output id="volumeValue" for="volumeControl">70%</output>
-          </div>
-          <input id="volumeControl" class="volume-control" type="range" min="0" max="100" value="70" />
-        </div>
-
-        <div class="setting-group">
-          <h3>Play a little lullaby</h3>
-          <div class="lullaby-row">
-            <button class="lullaby-button" id="twinkleButton" type="button">⭐ Twinkle Twinkle</button>
-            <button class="lullaby-button" id="farmButton" type="button">🚜 Old MacDonald</button>
-            <button class="lullaby-button stop-button" id="stopLullaby" type="button">■ Stop</button>
-          </div>
-          <p class="lullaby-status" id="lullabyStatus" aria-live="polite">Ready for a song.</p>
-        </div>
-
-        <div class="privacy-note">
-          <span class="privacy-icon" aria-hidden="true">🛡️</span>
-          <p><strong>Offline by design.</strong> No account, ads, analytics, tracking or personal-data collection. All music is created on your device.</p>
-        </div>
-        <button class="button-primary done-button" id="doneSettings" type="button">All done</button>
-      </section>
-    </div>
-
-    <script type="module" src="./src/main.js"></script>
-  </body>
+<script>
+(function(){'use strict';
+const NOTE_NAMES=['C','D','E','F','G','A','B','C'];
+const FREQUENCIES=[261.63,293.66,329.63,349.23,392.00,440.00,493.88,523.25];
+const ANIMALS=[
+ {name:'Cat',emoji:'🐱',sound:'meow'}, {name:'Dog',emoji:'🐶',sound:'bark'},
+ {name:'Cow',emoji:'🐮',sound:'moo'}, {name:'Lion',emoji:'🦁',sound:'roar'},
+ {name:'Duck',emoji:'🦆',sound:'quack'}, {name:'Frog',emoji:'🐸',sound:'ribbit'},
+ {name:'Sheep',emoji:'🐑',sound:'baa'}, {name:'Pig',emoji:'🐷',sound:'oink'}
+];
+const SONGS={
+ twinkle:{name:'Twinkle Twinkle',tempo:620,notes:[0,0,4,4,5,5,4,3,3,2,2,1,1,0,4,4,3,3,2,2,1,4,4,3,3,2,2,1,0,0,4,4,5,5,4,3,3,2,2,1,1,0]},
+ birthday:{name:'Happy Birthday',tempo:570,notes:[4,4,5,4,7,6,4,4,5,4,0,7,4,4,4,2,0,7,5,5,2,0,7,6,6,5,2,1,0]},
+ abc:{name:'ABC Song',tempo:560,notes:[0,0,4,4,5,5,4,3,3,2,2,1,1,0,4,4,3,3,2,2,1,4,4,3,3,2,2,1,0,0,4,4,5,5,4,3,3,2,2,1,1,0]}
+};
+const $=id=>document.getElementById(id);const keys=[...document.querySelectorAll('.key')];
+let audio=null,master=null,compressor=null,muted=false,instrument='piano',animalMode=false,speak=true,learn=false,learnIndex=0,correctStreak=0,recording=false,recordStart=0,recorded=[],replayTimers=[],songTimers=[],currentSong=false,gateSum=0,statusTimer=0,toastTimer=0;
+const MAX_RECORDING=160;
+function message(text,ms=1600){const el=$('status');el.textContent=text;el.classList.add('visible');clearTimeout(statusTimer);statusTimer=setTimeout(()=>el.classList.remove('visible'),ms)}
+function ensureAudio(){if(audio){if(audio.state==='suspended')audio.resume().catch(()=>message('Tap once more to turn sound on'));return audio}const C=window.AudioContext||window.webkitAudioContext;if(!C){message('Audio is not supported in this browser');return null}try{audio=new C();master=audio.createGain();master.gain.value=muted?0:Number($('volume').value)/100;compressor=audio.createDynamicsCompressor();compressor.threshold.value=-18;compressor.knee.value=18;compressor.ratio.value=4;compressor.attack.value=.004;compressor.release.value=.18;master.connect(compressor);compressor.connect(audio.destination);return audio}catch(e){audio=null;message('Could not start audio on this device');return null}}
+function envelope(gain,now,peak,attack,decay){gain.gain.cancelScheduledValues(now);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),now+attack);gain.gain.exponentialRampToValueAtTime(.0001,now+decay)}
+function tone(freq,opts={}){const ctx=ensureAudio();if(!ctx||!master)return;const now=ctx.currentTime,duration=opts.duration||.6,osc=ctx.createOscillator(),amp=ctx.createGain();osc.type=opts.type||'sine';osc.frequency.setValueAtTime(freq,now);if(opts.slide)osc.frequency.exponentialRampToValueAtTime(Math.max(20,opts.slide),now+Math.min(.22,duration*.65));if(opts.detune)osc.detune.value=opts.detune;envelope(amp,now,opts.gain||.12,opts.attack||.008,duration);let node=osc;if(opts.filter){const f=ctx.createBiquadFilter();f.type=opts.filter;f.frequency.value=opts.cutoff||1500;f.Q.value=.7;osc.connect(f);node=f}node.connect(amp);amp.connect(master);osc.onended=()=>{osc.disconnect();amp.disconnect();if(node!==osc)node.disconnect()};osc.start(now);osc.stop(now+duration+.025)}
+function pianoSound(i){const f=FREQUENCIES[i];tone(f,{type:'triangle',gain:.13,duration:1.1,attack:.007});tone(f*2.01,{type:'sine',gain:.04,duration:.55,attack:.004});tone(f*3.92,{type:'sine',gain:.014,duration:.28,attack:.003})}
+function xylophoneSound(i){const f=FREQUENCIES[i];tone(f,{gain:.19,duration:.46,attack:.003});tone(f*3.01,{gain:.09,duration:.24,attack:.002});tone(f*5.42,{gain:.035,duration:.13,attack:.002});tone(f*8.1,{gain:.012,duration:.08,attack:.002})}
+function guitarSound(i){const f=FREQUENCIES[i];tone(f,{type:'triangle',gain:.16,duration:.78,attack:.003,filter:'lowpass',cutoff:2800});tone(f*2,{type:'sine',gain:.035,duration:.28,attack:.003});tone(f*.5,{type:'triangle',gain:.028,duration:.45,attack:.006})}
+function noiseBurst(duration,gain,filter,cutoff){const ctx=ensureAudio();if(!ctx)return;const n=Math.max(1,Math.floor(ctx.sampleRate*duration)),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);for(let j=0;j<n;j++)data[j]=(Math.random()*2-1)*(1-j/n);const src=ctx.createBufferSource(),amp=ctx.createGain(),f=ctx.createBiquadFilter();src.buffer=buf;f.type=filter;f.frequency.value=cutoff;envelope(amp,ctx.currentTime,gain,.002,duration);src.connect(f);f.connect(amp);amp.connect(master);src.onended=()=>{src.disconnect();f.disconnect();amp.disconnect()};src.start();src.stop(ctx.currentTime+duration+.02)}
+function drumSound(i){const f=FREQUENCIES[i];if(i%4===0){tone(125+i*9,{type:'sine',gain:.23,duration:.22,attack:.002,slide:42});noiseBurst(.06,.025,'lowpass',900)}else if(i%4===1){noiseBurst(.19,.14,'highpass',1800);tone(f*1.4,{type:'triangle',gain:.045,duration:.12,slide:f*.7})}else if(i%4===2){noiseBurst(.07,.065,'highpass',6500)}else{tone(f*.55,{type:'sine',gain:.18,duration:.34,slide:f*.28});noiseBurst(.08,.035,'lowpass',1100)}}
+function animalSound(i){const f=FREQUENCIES[i];switch(ANIMALS[i].sound){case'meow':tone(f*1.8,{type:'triangle',gain:.22,duration:.48,attack:.025,slide:f*.72,filter:'bandpass',cutoff:850});tone(f*2.4,{gain:.045,duration:.28,slide:f*1.3});break;case'bark':tone(f*.9,{type:'sawtooth',gain:.2,duration:.16,slide:f*.42,filter:'lowpass',cutoff:950});setTimeout(()=>tone(f*.8,{type:'sawtooth',gain:.17,duration:.13,slide:f*.38,filter:'lowpass',cutoff:850}),105);noiseBurst(.08,.07,'bandpass',1200);break;case'moo':tone(f*.62,{type:'sawtooth',gain:.18,duration:.72,attack:.06,slide:f*.42,filter:'bandpass',cutoff:420});tone(f*1.22,{gain:.04,duration:.55,slide:f*.72,filter:'bandpass',cutoff:720});break;case'roar':tone(f*.48,{type:'sawtooth',gain:.19,duration:.72,slide:f*.3,filter:'lowpass',cutoff:570});noiseBurst(.35,.08,'lowpass',800);break;case'quack':tone(f*1.9,{type:'square',gain:.11,duration:.2,slide:f*1.1,filter:'bandpass',cutoff:1200});setTimeout(()=>tone(f*1.7,{type:'square',gain:.09,duration:.14,slide:f*.9,filter:'bandpass',cutoff:1100}),135);break;case'ribbit':tone(f*1.6,{type:'triangle',gain:.16,duration:.12,slide:f*.75,filter:'bandpass',cutoff:950});setTimeout(()=>tone(f*1.2,{type:'triangle',gain:.14,duration:.14,slide:f*.6,filter:'bandpass',cutoff:850}),115);break;case'baa':tone(f*1.2,{type:'sawtooth',gain:.15,duration:.45,slide:f*.92,filter:'lowpass',cutoff:850});tone(f*2.3,{gain:.035,duration:.32,slide:f*1.8});break;default:tone(f*1.45,{type:'triangle',gain:.18,duration:.24,slide:f*.72,filter:'bandpass',cutoff:1000});noiseBurst(.08,.045,'bandpass',1500)}}
+function playSound(i,inst=instrument,animals=animalMode){if(muted)return;ensureAudio();if(animals)animalSound(i);else if(inst==='piano')pianoSound(i);else if(inst==='xylophone')xylophoneSound(i);else if(inst==='guitar')guitarSound(i);else drumSound(i)}
+function speakNote(i){if(!speak||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;try{speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(NOTE_NAMES[i]+' note');utterance.rate=Number($('speechRate').value)/10;utterance.pitch=1.18;utterance.volume=muted?0:.8;speechSynthesis.speak(utterance)}catch(e){/* Voice is optional; music always works without it. */}}
+function popNote(i){const el=$('noteToast');el.textContent=animalMode?ANIMALS[i].emoji:NOTE_NAMES[i];el.classList.remove('show');void el.offsetWidth;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),720)}
+function glowKey(i,duration=240){const key=keys[i];key.classList.add('pressed');clearTimeout(key._pressTimer);key._pressTimer=setTimeout(()=>key.classList.remove('pressed'),duration)}
+function playNote(i,opts={}){if(i<0||i>7)return;if(!opts.noRecord&&!opts.noLearn){if(currentSong)stopSong();if(replayTimers.length)stopReplay()}const key=keys[i];playSound(i,opts.instrument||instrument,opts.animals===undefined?animalMode:opts.animals);glowKey(i,opts.duration||230);popNote(i);if(opts.speech!==false)speakNote(i);if(recording&&!opts.noRecord&&recorded.length<MAX_RECORDING){recorded.push({note:i,at:performance.now()-recordStart,instrument,animals:animalMode})}if(learn&&!opts.noLearn){if(i===learnIndex){correctStreak++;learnIndex=(learnIndex+1)%8;updateLearnGlow();if(correctStreak>=5){correctStreak=0;celebrate();message('Amazing! Five lovely notes! ⭐')}else message(['Great!','Lovely!','You did it!','Super playing!'][Math.floor(Math.random()*4)],650)}else{correctStreak=0;message('Try the glowing key! ✨',750)}}}
+function updateLearnGlow(){keys.forEach((k,i)=>k.classList.toggle('learn-target',learn&&i===learnIndex));$('learnToggle').classList.toggle('is-on',learn);$('learnToggle').setAttribute('aria-pressed',String(learn));$('hint').textContent=learn?'Follow the glowing key!':'Tap a key to make music!'}
+function celebrate(){const pieces=['🎉','⭐','✨','🎈','💖','🎵','🌈'];for(let i=0;i<42;i++){const p=document.createElement('span');p.className='particle';p.textContent=pieces[i%pieces.length];p.style.setProperty('--x',Math.random()*100+'vw');p.style.setProperty('--y',(-3+Math.random()*12)+'vh');p.style.setProperty('--dx',((Math.random()-.5)*220)+'px');p.style.setProperty('--dy',(90+Math.random()*330)+'px');p.style.setProperty('--rot',((Math.random()-.5)*700)+'deg');p.style.setProperty('--dur',(1+Math.random()*.9)+'s');document.body.appendChild(p);setTimeout(()=>p.remove(),2100)}}
+function stopTimers(arr){arr.forEach(clearTimeout);arr.length=0}
+function stopSong(){stopTimers(songTimers);currentSong=false;document.querySelectorAll('[data-song]').forEach(b=>b.disabled=false)}
+function playSong(name){const song=SONGS[name];if(!song)return;stopSong();stopReplay();currentSong=true;learn=false;updateLearnGlow();message('Let’s play '+song.name+'! 🎶',1100);document.querySelectorAll('[data-song]').forEach(b=>b.disabled=true);song.notes.forEach((n,index)=>{songTimers.push(setTimeout(()=>{if(!currentSong)return;playNote(n,{speech:false,noRecord:true,noLearn:true});},index*song.tempo))});songTimers.push(setTimeout(()=>{stopSong();message('Lovely music! 💛')},song.notes.length*song.tempo+180))}
+function startRecording(){stopSong();stopReplay();recorded=[];recordStart=performance.now();recording=true;$('recordBtn').classList.add('recording');$('recordBtn').querySelector('.txt').textContent='STOP';$('recordBtn').setAttribute('aria-label','Stop recording');$('playBtn').disabled=true;message('Recording… play your song! 🔴',1200)}
+function stopRecording(){recording=false;$('recordBtn').classList.remove('recording');$('recordBtn').querySelector('.txt').textContent='RECORD';$('recordBtn').setAttribute('aria-label','Start recording');$('playBtn').disabled=recorded.length===0;message(recorded.length?'Your song is saved! Press Play.':'No notes recorded yet.',1500)}
+function stopReplay(){stopTimers(replayTimers);$('playBtn').classList.remove('playing');$('playBtn').disabled=recorded.length===0}
+function replayRecording(){if(!recorded.length){message('Record a little song first!');return}stopSong();stopReplay();recording=false;$('recordBtn').classList.remove('recording');$('recordBtn').querySelector('.txt').textContent='RECORD';$('playBtn').classList.add('playing');$('playBtn').disabled=true;const start=recorded[0].at;recorded.forEach(item=>{replayTimers.push(setTimeout(()=>playNote(item.note,{instrument:item.instrument,animals:item.animals,speech:false,noRecord:true,noLearn:true}),Math.max(0,item.at-start)))});replayTimers.push(setTimeout(()=>{stopReplay();message('Your song again! 🎵')},recorded[recorded.length-1].at-start+500))}
+function setInstrument(name){instrument=name;document.querySelectorAll('[data-instrument]').forEach(b=>{const yes=b.dataset.instrument===name;b.classList.toggle('is-active',yes);b.setAttribute('aria-pressed',String(yes))});message(name.charAt(0).toUpperCase()+name.slice(1)+' sound selected!',800);ensureAudio()}
+function setAnimalMode(on){animalMode=on;$('animalToggle').classList.toggle('is-on',on);$('animalToggle').setAttribute('aria-pressed',String(on));$('keys').classList.toggle('animal-mode',on);keys.forEach((k,i)=>{k.querySelector('.animal').textContent=ANIMALS[i].emoji;k.setAttribute('aria-label',NOTE_NAMES[i]+' note, '+ANIMALS[i].name)});message(on?'Animal sounds! '+ANIMALS.map(a=>a.emoji).slice(0,4).join(''):'Musical notes are back!',1100)}
+function setSpeak(on){speak=on;$('speakToggle').classList.toggle('is-on',on);$('speakToggle').setAttribute('aria-pressed',String(on));message(on?'Note names will be spoken.':'Voice turned off.',900);if(!on&&window.speechSynthesis)speechSynthesis.cancel()}
+function setLearn(on){learn=on;learnIndex=0;correctStreak=0;updateLearnGlow();message(on?'Find and press the glowing key!':'Free play is ready!',1100)}
+function toggleMute(){muted=!muted;$('soundToggle').textContent=muted?'🔇':'🔊';$('soundToggle').setAttribute('aria-label',muted?'Turn sound on':'Mute sound');if(master&&audio)master.gain.setTargetAtTime(muted?0:Number($('volume').value)/100,audio.currentTime,.025);if(muted&&window.speechSynthesis)speechSynthesis.cancel();message(muted?'Sound muted':'Sound on',800)}
+function beginGate(){const a=4+Math.floor(Math.random()*8),b=3+Math.floor(Math.random()*7);gateSum=a+b;$('gateQuestion').textContent='Grown-up check: '+a+' + '+b+' = ?';$('gateAnswer').value='';$('gateError').hidden=true;$('gate').hidden=false;setTimeout(()=>$('gateAnswer').focus(),40)}
+function closeModal(id){$(id).hidden=true}
+keys.forEach((key)=>{const index=Number(key.dataset.note);key.addEventListener('pointerdown',e=>{e.preventDefault();try{key.setPointerCapture(e.pointerId)}catch(_){};playNote(index)});key.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&e.buttons===1)playNote(index)});key.addEventListener('keydown',e=>{if(e.repeat||![' ','Enter'].includes(e.key))return;e.preventDefault();playNote(index)})});
+const computerKeys={a:0,s:1,d:2,f:3,g:4,h:5,j:6,k:7};const heldComputerKeys=new Set();document.addEventListener('keydown',e=>{const tag=e.target&&e.target.tagName?e.target.tagName.toLowerCase():'';if(tag==='input'||tag==='textarea'||e.repeat)return;const index=computerKeys[e.key.toLowerCase()];if(index===undefined||heldComputerKeys.has(e.key.toLowerCase()))return;e.preventDefault();heldComputerKeys.add(e.key.toLowerCase());playNote(index)});document.addEventListener('keyup',e=>heldComputerKeys.delete(e.key.toLowerCase()));
+document.querySelectorAll('[data-instrument]').forEach(b=>b.addEventListener('click',()=>setInstrument(b.dataset.instrument)));
+document.querySelectorAll('[data-song]').forEach(b=>b.addEventListener('click',()=>playSong(b.dataset.song)));
+$('animalToggle').addEventListener('click',()=>setAnimalMode(!animalMode));$('speakToggle').addEventListener('click',()=>setSpeak(!speak));$('learnToggle').addEventListener('click',()=>setLearn(!learn));$('recordBtn').addEventListener('click',()=>recording?stopRecording():startRecording());$('playBtn').addEventListener('click',replayRecording);$('soundToggle').addEventListener('click',toggleMute);$('parentBtn').addEventListener('click',beginGate);$('homeBtn').addEventListener('click',()=>{stopSong();stopReplay();if(recording)stopRecording();setLearn(false);setAnimalMode(false);setInstrument('piano');message('Ready to make music!')});
+$('gateCancel').addEventListener('click',()=>closeModal('gate'));$('gateUnlock').addEventListener('click',()=>{if($('gateAnswer').value!==''&&Number($('gateAnswer').value)===gateSum){closeModal('gate');$('settings').hidden=false}else{$('gateError').hidden=false;$('gateAnswer').select()}});$('settingsClose').addEventListener('click',()=>closeModal('settings'));['gate','settings'].forEach(id=>$(id).addEventListener('pointerdown',e=>{if(e.target===$(id))closeModal(id)}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal('gate');closeModal('settings')}});
+$('volume').addEventListener('input',()=>{if(master&&audio&&!muted)master.gain.setTargetAtTime(Number($('volume').value)/100,audio.currentTime,.03)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSong();stopReplay();if(window.speechSynthesis)speechSynthesis.cancel()}});
+if(!('speechSynthesis'in window)){$('speakToggle').classList.remove('is-on');$('speakToggle').disabled=true;$('speakToggle').querySelector('.txt').textContent='NO VOICE'}
+})();
+</script>
+</body>
 </html>

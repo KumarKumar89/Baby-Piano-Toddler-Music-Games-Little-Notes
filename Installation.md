@@ -1,61 +1,34 @@
 # Baby Piano & Toddler Music Games: Little Notes — Installation
 
-**Little Notes** can run in a mobile browser, install as a Progressive Web App (PWA), or be packaged as a native Android app.
+The complete app is one self-contained `index.html` file. It has no external libraries, MP3s, sound downloads or network dependencies.
 
-## Fastest: play in a browser
+## Fastest: test the HTML
+1. Download `index.html` from the repository.
+2. Open it in a modern browser on your PC, tablet or phone.
+3. Tap a key once to activate audio, then try the instruments, Animals, Learn Mode, Record and songs.
 
-1. Open the published GitHub Pages URL after Pages deployment is enabled.
-2. On Android, open the page in Chrome and use the browser menu → **Install app** or **Add to Home screen**.
-3. On desktop, open the same page and use the browser's install control when available.
+For an Android browser that does not open local HTML files, run the local server below or use the native app.
 
-The app creates its music with the Web Audio API. It does not download sound packs or contact an application server.
-
-## Build an Android app
-
-### Requirements
-
-- Node.js 22.12 or later.
-- Android Studio with Android SDK Platform 36 and Android SDK Build Tools installed.
-- A device or emulator running Android 7.0 (API 24) or later.
-- USB debugging enabled for a physical test device.
-
-### Clone and build
-
+## Local test server
+Requires Node.js 22.12+:
 ```bash
-git clone https://github.com/KumarKumar89/Baby-Piano-Toddler-Music-Games-Little-Notes.git
-cd Baby-Piano-Toddler-Music-Games-Little-Notes
-npm install
-npm run build
-npm run android:add       # First build only: creates the android/ project
-npm run android:sync      # Rebuilds web assets and syncs the native project
-npm run android:open      # Opens Android Studio
-```
-
-In Android Studio, wait for Gradle sync to finish, select a device, and press **Run**. To create a release, choose **Build → Generate Signed Bundle / APK** and follow the signing wizard.
-
-After the first `android:add`, commit the generated `android/` directory if you want to maintain the native project in Git. Do not commit signing keys or passwords.
-
-## Android compatibility
-
-The repository uses the Capacitor 8 line because it supports Android API 24+ (Android 7+) and targets Android API 36. This is a deliberate balance between older-device coverage and current Google Play target-SDK requirements.
-
-The web/PWA version may work on older Android devices when their browser and WebView support the required web platform features, but that is not guaranteed. Test on the actual devices you intend to support. Native Android builds require Android 7.0 or later.
-
-## Run locally
-
-```bash
-npm install
 npm run dev
 ```
+Open `http://localhost:5173`. A phone on the same Wi-Fi can use the computer's LAN IP with port 5173.
 
-Open the local URL shown by Vite. For a production build:
+## Android build
+Requirements: Node.js 22.12+, Android Studio, Android SDK Platform 36, and Android 7 / API 24+ device or emulator.
 
 ```bash
+npm install
 npm run check
 npm run build
-npm run preview
+npm run android:add       # First build only
+npm run android:sync
+npm run android:open
 ```
 
-## Install without an app store
+Run on a connected device from Android Studio. Generate a signed APK or AAB for distribution; never commit signing keys or passwords. Capacitor packages `dist/index.html` locally, so musical sounds work offline. Speech depends on installed system voice packs; some may require download.
 
-Once GitHub Pages is enabled and the site is deployed, use Chrome's **Install app** / **Add to Home screen** option. The service worker caches the app shell and hashed application assets during installation, allowing the PWA to reopen offline. The first visit requires a network connection to load the page.
+## GitHub Pages
+Enable repository **Settings → Pages** and select **GitHub Actions** as the source. The workflow publishes the built `dist/index.html`. The Pages site needs a network connection to load initially; for offline playback, use the downloaded HTML or the native Android build.

@@ -1,15 +1,15 @@
 # Privacy — Baby Piano & Toddler Music Games: Little Notes
 
-**Little Notes** is designed to be an offline-first, child-friendly baby piano and toddler music game.
+Little Notes is designed as a local, offline-first music toy for young children.
 
-- No account or sign-in.
-- No advertising SDKs.
-- No analytics or tracking SDKs.
-- No in-app purchases.
-- No collection or transmission of personal information by the app.
-- Sounds are synthesized locally with the Web Audio API.
-- The service worker caches same-origin app files only; it does not cache or send third-party data.
+- No account, sign-in or personal profile.
+- No adverts, analytics, tracking SDKs, in-app purchases or subscriptions.
+- No app-controlled network requests.
+- No MP3 files, remote sound assets or external sound libraries.
+- Instruments and cartoon animal-style sound effects are synthesized locally using the Web Audio API.
+- A recorded performance stays in page memory and is cleared when the page closes or reloads.
 
-The app does not include external-content links or social features. The parent settings are protected by a hold action and a simple arithmetic check.
+## Speech synthesis note
+The optional “Say Notes” control uses the device/browser Speech Synthesis API. Voice availability and offline playback are controlled by the operating system/browser and installed voice packs. Some voices may require download or a connected service. Parents can turn speech off; musical notes remain locally synthesized.
 
-This technical description is not a legal certification or a substitute for reviewing the current requirements of the app stores and the laws applicable to the distribution region. Re-check the privacy declarations and child-directed app policies before publishing.
+This is a technical description, not a legal certification. Review the applicable child-directed app-store and privacy requirements before publishing.

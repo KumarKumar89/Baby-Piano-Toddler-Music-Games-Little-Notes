@@ -1,0 +1,13 @@
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+import vm from 'node:vm';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const html = await readFile(resolve(root, 'index.html'), 'utf8');
+const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+if (scripts.length !== 1 || /\\bsrc\\s*=/i.test(scripts[0]?.[1] || '')) throw new Error('Expected exactly one inline JavaScript block');
+new vm.Script(scripts[0][2], { filename: 'index.html:inline-script' });
+if (/<link[^>]+href=["']https?:/i.test(html) || /<(?:script|img)[^>]+(?:src|href)=["']https?:/i.test(html)) throw new Error('External assets are not allowed');
+if ((html.match(/class="key" data-note=/g) || []).length !== 8) throw new Error('Expected eight piano keys');
+for (const feature of ['animalToggle','learnToggle','recordBtn','playBtn','twinkle','birthday','abc','SpeechSynthesisUtterance','AudioContext']) if (!html.includes(feature)) throw new Error('Missing feature: '+feature);
+console.log('Passed: single HTML source, inline JS syntax, no external assets, 8 keys and requested feature hooks.');
