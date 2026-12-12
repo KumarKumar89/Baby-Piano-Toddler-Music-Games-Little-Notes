@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff5d8" />
+    <meta name="description" content="A colourful, gentle, offline music playground for toddlers. Tap rainbow keys, explore sounds and enjoy little lullabies." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" type="image/svg+xml" href="./icons/app-icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Little Notes — Toddler Music</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" role="presentation">
+              <path d="M39 10v32.5a9 9 0 1 1-5-8.1V18l20-5v24.5a9 9 0 1 1-5-8.1V7z" fill="currentColor"/>
+              <path d="M8 17c5-6 11-6 16 0M5 26c5-6 11-6 16 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <p class="brand-name">Little Notes</p>
+            <h1>Make a little music!</h1>
+          </div>
+        </div>
+        <button class="parent-trigger holdable" id="parentTrigger" type="button" aria-label="Hold for three seconds to open parent settings">
+          <span class="parent-lock" aria-hidden="true">🔒</span>
+          <span class="parent-label">Parents</span>
+          <span class="parent-hint">Hold 3 sec</span>
+        </button>
+      </header>
+
+      <main class="main-content">
+        <section class="mode-panel" aria-label="Play size">
+          <div class="mode-heading">
+            <div>
+              <p class="section-kicker">YOUR LITTLE PIANO</p>
+              <h2>Choose your keys</h2>
+            </div>
+            <span class="hold-tip">Hold to switch</span>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Choose number of music keys">
+            <button class="mode-button holdable" type="button" data-mode="1" aria-pressed="false">
+              <span class="mode-emoji" aria-hidden="true">🌟</span>
+              <span class="mode-title">1 big key</span>
+              <span class="mode-subtitle">For tiny taps</span>
+            </button>
+            <button class="mode-button holdable" type="button" data-mode="3" aria-pressed="false">
+              <span class="mode-emoji" aria-hidden="true">🎈</span>
+              <span class="mode-title">3 keys</span>
+              <span class="mode-subtitle">Little explorer</span>
+            </button>
+            <button class="mode-button holdable is-active" type="button" data-mode="7" aria-pressed="true">
+              <span class="mode-emoji" aria-hidden="true">🌈</span>
+              <span class="mode-title">7 keys</span>
+              <span class="mode-subtitle">Rainbow piano</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="play-panel" aria-label="Music keyboard">
+          <div class="play-panel-top">
+            <span class="play-prompt"><span class="sparkle" aria-hidden="true">✦</span> Tap a key and hear a note!</span>
+            <span class="sound-pill" id="soundStatus" aria-live="polite">♫ Sound ready</span>
+          </div>
+          <div class="keys-container mode-7" id="keysContainer" role="group" aria-label="Rainbow piano keys"></div>
+          <div class="play-panel-bottom" aria-hidden="true">
+            <span>🎵</span><span>Every tap makes music</span><span>✨</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span class="footer-note">Made for curious little hands <span aria-hidden="true">💛</span></span>
+        <span class="keyboard-tip">Computer: A S D F G H J</span>
+        <span class="offline-note"><span class="offline-dot"></span> Plays offline</span>
+      </footer>
+    </div>
+
+    <div class="modal-backdrop" id="gateModal" hidden>
+      <section class="modal-card gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="mathPrompt">
+        <div class="modal-icon" aria-hidden="true">🔐</div>
+        <p class="modal-kicker">GROWN-UPS ONLY</p>
+        <h2 id="gateTitle">A little parent check</h2>
+        <p class="modal-copy" id="mathPrompt">Solve this to open the settings.</p>
+        <label class="answer-label" for="mathAnswer">Your answer</label>
+        <input class="math-input" id="mathAnswer" type="number" inputmode="numeric" autocomplete="off" placeholder="Type the number" />
+        <p class="math-error" id="mathError" role="alert" hidden>Not quite. Please try again.</p>
+        <div class="modal-actions">
+          <button class="button-secondary" id="cancelGate" type="button">Not now</button>
+          <button class="button-primary" id="verifyGate" type="button">Unlock settings</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="settingsModal" hidden>
+      <section class="modal-card settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="settings-heading">
+          <div>
+            <p class="modal-kicker">PARENT SPACE</p>
+            <h2 id="settingsTitle">Make it just right</h2>
+          </div>
+          <button class="icon-close" id="closeSettings" type="button" aria-label="Close parent settings">×</button>
+        </div>
+
+        <div class="setting-group">
+          <h3>Choose a sound</h3>
+          <div class="choice-grid" id="instrumentGroup" role="group" aria-label="Instrument">
+            <button class="choice-button is-selected" type="button" data-instrument="marimba" aria-pressed="true"><span>🪵</span> Marimba</button>
+            <button class="choice-button" type="button" data-instrument="piano" aria-pressed="false"><span>🎹</span> Soft piano</button>
+            <button class="choice-button" type="button" data-instrument="bells" aria-pressed="false"><span>🔔</span> Toy bells</button>
+            <button class="choice-button" type="button" data-instrument="animals" aria-pressed="false"><span>🐾</span> Funny sounds</button>
+          </div>
+        </div>
+
+        <div class="setting-group volume-group">
+          <div class="volume-heading">
+            <h3>Sound level</h3>
+            <output id="volumeValue" for="volumeControl">70%</output>
+          </div>
+          <input id="volumeControl" class="volume-control" type="range" min="0" max="100" value="70" />
+        </div>
+
+        <div class="setting-group">
+          <h3>Play a little lullaby</h3>
+          <div class="lullaby-row">
+            <button class="lullaby-button" id="twinkleButton" type="button">⭐ Twinkle Twinkle</button>
+            <button class="lullaby-button" id="farmButton" type="button">🚜 Old MacDonald</button>
+            <button class="lullaby-button stop-button" id="stopLullaby" type="button">■ Stop</button>
+          </div>
+          <p class="lullaby-status" id="lullabyStatus" aria-live="polite">Ready for a song.</p>
+        </div>
+
+        <div class="privacy-note">
+          <span class="privacy-icon" aria-hidden="true">🛡️</span>
+          <p><strong>Offline by design.</strong> No account, ads, analytics, tracking or personal-data collection. All music is created on your device.</p>
+        </div>
+        <button class="button-primary done-button" id="doneSettings" type="button">All done</button>
+      </section>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
