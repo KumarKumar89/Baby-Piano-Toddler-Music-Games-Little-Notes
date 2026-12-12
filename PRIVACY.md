@@ -1,6 +1,6 @@
-# Privacy
+# Privacy — Baby Piano & Toddler Music Games: Little Notes
 
-Little Notes is designed to be an offline-first, child-friendly music toy.
+**Little Notes** is designed to be an offline-first, child-friendly baby piano and toddler music game.
 
 - No account or sign-in.
 - No advertising SDKs.

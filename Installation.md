@@ -1,10 +1,10 @@
-# Install Little Notes
+# Baby Piano & Toddler Music Games: Little Notes — Installation
 
-Little Notes can run in a mobile browser, install as a Progressive Web App (PWA), or be packaged as a native Android app.
+**Little Notes** can run in a mobile browser, install as a Progressive Web App (PWA), or be packaged as a native Android app.
 
 ## Fastest: play in a browser
 
-1. Open the GitHub Pages URL after Pages deployment is enabled.
+1. Open the published GitHub Pages URL after Pages deployment is enabled.
 2. On Android, open the page in Chrome and use the browser menu → **Install app** or **Add to Home screen**.
 3. On desktop, open the same page and use the browser's install control when available.
 
@@ -19,9 +19,11 @@ The app creates its music with the Web Audio API. It does not download sound pac
 - A device or emulator running Android 7.0 (API 24) or later.
 - USB debugging enabled for a physical test device.
 
-### Commands
+### Clone and build
 
 ```bash
+git clone https://github.com/KumarKumar89/Baby-Piano-Toddler-Music-Games-Little-Notes.git
+cd Baby-Piano-Toddler-Music-Games-Little-Notes
 npm install
 npm run build
 npm run android:add       # First build only: creates the android/ project
@@ -56,4 +58,4 @@ npm run preview
 
 ## Install without an app store
 
-Once GitHub Pages is deployed, use Chrome's **Install app** / **Add to Home screen** option. The service worker caches the app shell after the first successful visit, so the PWA can reopen offline. The first visit requires a network connection to load the page.
+Once GitHub Pages is enabled and the site is deployed, use Chrome's **Install app** / **Add to Home screen** option. The service worker caches the app shell and hashed application assets during installation, allowing the PWA to reopen offline. The first visit requires a network connection to load the page.

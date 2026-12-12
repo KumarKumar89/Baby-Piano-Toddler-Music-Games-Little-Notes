@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Little Notes — Toddler Music",
+  "name": "Baby Piano & Toddler Music Games: Little Notes",
   "short_name": "Little Notes",
-  "description": "A gentle, colourful music playground for little hands.",
+  "description": "A colourful, gentle, offline-first baby piano and toddler music playground with rainbow keys, animal sounds and lullabies.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,8 +1,8 @@
 {
-  "name": "little-notes-toddler-music",
-  "version": "2.0.0",
+  "name": "baby-piano-toddler-music-games-little-notes",
+  "version": "2.0.1",
   "private": true,
-  "description": "A bright, offline-first music playground for little hands.",
+  "description": "Baby Piano & Toddler Music Games: Little Notes — a bright, offline-first music playground for babies and toddlers.",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"

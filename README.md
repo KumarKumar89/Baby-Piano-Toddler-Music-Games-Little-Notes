@@ -1,14 +1,16 @@
-# 🌈 Little Notes — Toddler Music
+# 🌈 Baby Piano & Toddler Music Games: Little Notes
 
-A bright, gentle, offline-first music playground for babies and toddlers. Big colourful keys, friendly animal faces, responsive multi-touch, four synthesized sound styles and simple lullabies — with no sound downloads, ad SDKs or analytics.
+**Little Notes** is a bright, gentle, offline-first baby piano and toddler music playground. Little learners can tap colourful rainbow keys, discover friendly animal faces, explore sounds and enjoy simple lullabies.
 
 <p align="center">
   <img src="public/icons/app-icon.svg" alt="Little Notes app icon" width="112" />
 </p>
 
+[![Verify](https://github.com/KumarKumar89/Baby-Piano-Toddler-Music-Games-Little-Notes/actions/workflows/ci.yml/badge.svg)](https://github.com/KumarKumar89/Baby-Piano-Toddler-Music-Games-Little-Notes/actions/workflows/ci.yml)
+
 ## ✨ What is inside
 
-- **Rainbow piano:** 1-key, 3-key and 7-key play layouts, designed for small touch screens.
+- **Baby piano:** 1-key, 3-key and 7-key layouts, designed for small touch screens.
 - **Multi-touch + glissando:** play several keys together and slide between notes.
 - **Four sounds:** Marimba, soft piano, toy bells and playful animal-style tones, generated locally with Web Audio.
 - **Lullabies:** Twinkle Twinkle and Old MacDonald, with glowing keys and a stop control.
@@ -22,6 +24,8 @@ A bright, gentle, offline-first music playground for babies and toddlers. Big co
 Requires Node.js 22.12 or later.
 
 ```bash
+git clone https://github.com/KumarKumar89/Baby-Piano-Toddler-Music-Games-Little-Notes.git
+cd Baby-Piano-Toddler-Music-Games-Little-Notes
 npm install
 npm run dev
 ```
@@ -36,7 +40,7 @@ npm run preview
 
 ## 📱 Android app
 
-Capacitor 8 is used for the native Android wrapper. It supports Android API 24+ (Android 7+) and targets API 36. That preserves a wider older-device range than the current Capacitor 9 line while meeting the current Google Play target-API requirement for new apps and updates.
+Capacitor 8 is used for the native Android wrapper. It supports Android API 24+ (Android 7+) and targets API 36, balancing older-device coverage with the current Google Play target-API requirement.
 
 ```bash
 npm install
@@ -54,12 +58,12 @@ In Android Studio, run on an Android 7+ device or emulator. For Play distributio
 
 The project uses relative asset paths, so it can be hosted from a GitHub Pages project subpath.
 
-1. Open **Settings → Pages** in the repository.
+1. Open [Settings → Pages](https://github.com/KumarKumar89/Baby-Piano-Toddler-Music-Games-Little-Notes/settings/pages).
 2. Set the build and deployment source to **GitHub Actions**.
 3. Push to `main`, or run the **Deploy Pages** workflow manually.
 4. Open the published Pages URL and install it from Chrome on Android.
 
-The workflow builds the `dist/` directory and publishes it as a Pages artifact.
+The workflow builds the `dist/` directory and publishes it as a Pages artifact. GitHub Pages must be enabled in repository settings before deployment can complete.
 
 ## 🎨 Project layout
 
@@ -105,6 +109,12 @@ GitHub Actions runs these checks on pushes and pull requests. The deployment wor
 - Web Audio API for synthesized sounds.
 - Capacitor 8 for optional Android packaging.
 - Service Worker + Web App Manifest for PWA installation and offline shell caching.
+
+## App identity
+
+- **Product / store title:** Baby Piano & Toddler Music Games: Little Notes
+- **Short app / launcher name:** Little Notes
+- **Android application ID:** `com.kumarkumar89.littlenotes` (kept stable to preserve the existing Android app identity)
 
 ## License
 
