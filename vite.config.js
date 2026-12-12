@@ -10,6 +10,7 @@ export default defineConfig({
   },
   build: {
     target: 'es2018',
+    manifest: true,
     sourcemap: false,
     emptyOutDir: true
   }
